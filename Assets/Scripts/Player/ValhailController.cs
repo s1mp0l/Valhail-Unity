@@ -13,6 +13,7 @@ public class ValhailController : MonoBehaviour
     [Header("Jump")]
     [SerializeField] private float jumpHeight = 1.2f;
     [SerializeField] private float gravity = -15f;
+    [SerializeField] private float jumpPrepTime = 0.3f;
 
     [Header("References")]
     [SerializeField] private Transform cameraTransform;
@@ -30,6 +31,7 @@ public class ValhailController : MonoBehaviour
 
     private float _verticalVelocity;
     private float _rotationVelocity;
+    private float _jumpPrepTimer = -1f;
 
     private static readonly int SpeedHash       = Animator.StringToHash("Speed");
     private static readonly int IsGroundedHash  = Animator.StringToHash("IsGrounded");
@@ -60,12 +62,19 @@ public class ValhailController : MonoBehaviour
 
         if (_jumpQueued)
         {
-            if (IsGrounded && !_isAttacking)
+            if (IsGrounded && !_isAttacking && _jumpPrepTimer < 0f)
             {
-                _verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 _animator?.SetTrigger(JumpHash);
+                _jumpPrepTimer = jumpPrepTime;
             }
             _jumpQueued = false;
+        }
+
+        if (_jumpPrepTimer >= 0f)
+        {
+            _jumpPrepTimer -= Time.deltaTime;
+            if (_jumpPrepTimer < 0f)
+                _verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
 
         _verticalVelocity += gravity * Time.deltaTime;
@@ -73,11 +82,12 @@ public class ValhailController : MonoBehaviour
 
     private void HandleMovement()
     {
-        float targetSpeed = _moveInput == Vector2.zero || _isAttacking ? 0f
+        bool isLocked = _isAttacking || _jumpPrepTimer >= 0f;
+        float targetSpeed = _moveInput == Vector2.zero || isLocked ? 0f
             : _isSprinting ? runSpeed
             : walkSpeed;
 
-        if (_moveInput != Vector2.zero && !_isAttacking)
+        if (_moveInput != Vector2.zero && !isLocked)
         {
             float targetAngle = Mathf.Atan2(_moveInput.x, _moveInput.y) * Mathf.Rad2Deg;
             if (cameraTransform != null)

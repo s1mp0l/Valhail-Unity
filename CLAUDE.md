@@ -16,22 +16,24 @@ Valhail — a Unity 6 third-person action game prototype. Single playable charac
 
 ## Elevator Pitch
 
-> A procedurally generated Norse survival world where skill beats gear — craft weapons, build fortresses, and conquer mythic biomes alongside friends. Fully scalable from high-end visuals to low-spec PC hardware, with no compromise on the depth of its combat or crafting.
+> A procedurally generated Norse survival world where skill beats gear — craft weapons, build fortresses, 
+> and conquer mythic biomes alongside friends. Fully scalable from high-end visuals to low-spec PC hardware, 
+> with no compromise on the depth of its combat or crafting.
 
 ---
 
 ## Core Identity
 
-| Aspect | Detail |
-| ---- | ---- |
-| **Genre** | Survival / Action RPG / Sandbox Co-op |
-| **Platform** | PC (Steam / Epic Games Store) |
-| **Target Audience** | Achiever-Socializer: 25–40 PC gamers who want Valheim's depth with better performance |
-| **Player Count** | Co-op 1–4 players (online) |
-| **Session Length** | 60–120+ minutes |
-| **Monetization** | Premium (buy-to-play) |
-| **Estimated Scope** | Large (6–9 months solo MVP; 18–24 months solo v1.0) |
-| **Comparable Titles** | Valheim, Minecraft, Grounded |
+| Aspect | Detail                                                                                     |
+| ---- |--------------------------------------------------------------------------------------------|
+| **Genre** | Survival / Action RPG / Sandbox Co-op                                                      |
+| **Platform** | PC (Steam / Epic Games Store)                                                              |
+| **Target Audience** | Achiever-Socializer: 15–40 y.o. PC gamers who want Valheim's depth with better performance |
+| **Player Count** | Co-op 1–4 players (online)                                                                 |
+| **Session Length** | 60–120+ minutes                                                                            |
+| **Monetization** | Premium (buy-to-play)                                                                      |
+| **Estimated Scope** | Large (6–9 months solo MVP; 18–24 months solo v1.0)                                        |
+| **Comparable Titles** | Valheim, Minecraft, Grounded                                                               |
 
 ---
 
@@ -233,7 +235,7 @@ Progression always gives the player a clear, reachable near-term goal. The craft
 
 | Consideration | Assessment |
 | ---- | ---- |
-| **Engine** | Unity 6000.2.5f1 (URP) — project already started. URP quality tiers are the performance scalability mechanism. |
+| **Engine** | Unity 6000.4.3f1 (URP) — project already started. URP quality tiers are the performance scalability mechanism. |
 | **Key Technical Challenges** | (1) Multiplayer architecture — must be decided before combat physics are implemented; (2) Procedural generation quality — generic worlds kill retention; (3) Combat animation timing — months of iteration required |
 | **Art Style** | 3D stylized-realistic (Valheim-adjacent, cleaner silhouettes) |
 | **Art Pipeline Complexity** | High — custom 3D characters, environment assets, procedural terrain |

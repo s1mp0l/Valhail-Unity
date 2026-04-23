@@ -58,10 +58,13 @@ public class ValhailController : MonoBehaviour
         if (IsGrounded && _verticalVelocity < 0f)
             _verticalVelocity = -2f;
 
-        if (_jumpQueued && IsGrounded)
+        if (_jumpQueued)
         {
-            _verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            _animator?.SetTrigger(JumpHash);
+            if (IsGrounded && !_isAttacking)
+            {
+                _verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                _animator?.SetTrigger(JumpHash);
+            }
             _jumpQueued = false;
         }
 
@@ -70,11 +73,11 @@ public class ValhailController : MonoBehaviour
 
     private void HandleMovement()
     {
-        float targetSpeed = _moveInput == Vector2.zero ? 0f
+        float targetSpeed = _moveInput == Vector2.zero || _isAttacking ? 0f
             : _isSprinting ? runSpeed
             : walkSpeed;
 
-        if (_moveInput != Vector2.zero)
+        if (_moveInput != Vector2.zero && !_isAttacking)
         {
             float targetAngle = Mathf.Atan2(_moveInput.x, _moveInput.y) * Mathf.Rad2Deg;
             if (cameraTransform != null)
@@ -93,6 +96,14 @@ public class ValhailController : MonoBehaviour
     private void UpdateAnimator()
     {
         if (_animator == null) return;
+
+        if (_isAttacking)
+        {
+            bool inAttack = _animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack") ||
+                (_animator.IsInTransition(0) && _animator.GetNextAnimatorStateInfo(0).IsTag("Attack"));
+            if (!inAttack)
+                _isAttacking = false;
+        }
 
         // 0 = idle, 1 = walk, 2 = run
         float speed = _moveInput == Vector2.zero ? 0f : (_isSprinting ? 2f : 1f);
@@ -116,9 +127,6 @@ public class ValhailController : MonoBehaviour
         _attackQueued    = false;
         _attack360Queued = false;
     }
-
-    /// <summary>Called by an Animation Event on the last frame of each attack clip.</summary>
-    public void OnAttackEnd() => _isAttacking = false;
 
     // ── Input System callbacks (PlayerInput → SendMessages) ──────────────────
 

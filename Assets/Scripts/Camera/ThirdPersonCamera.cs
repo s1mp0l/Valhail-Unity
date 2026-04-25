@@ -1,51 +1,50 @@
 using UnityEngine;
+using Valhail.Player;
 
-/// <summary>Orbital third-person camera with obstacle avoidance.</summary>
 public class ThirdPersonCamera : MonoBehaviour
 {
     [Header("Target")]
-    [SerializeField] private ValhailController player;
-    [SerializeField] private Transform followPoint;
+    [SerializeField] PlayerController _player;
+    [SerializeField] Transform _followPoint;
 
     [Header("Orbit")]
-    [SerializeField] private float sensitivity  = 0.15f;
-    [SerializeField] private float minPitch     = -20f;
-    [SerializeField] private float maxPitch     = 60f;
+    [SerializeField] float _sensitivity  = 0.15f;
+    [SerializeField] float _minPitch     = -20f;
+    [SerializeField] float _maxPitch     = 60f;
 
     [Header("Distance")]
-    [SerializeField] private float distance     = 4f;
-    [SerializeField] private float heightOffset = 1.5f;
+    [SerializeField] float _distance     = 4f;
+    [SerializeField] float _heightOffset = 1.5f;
 
     [Header("Collision")]
-    [SerializeField] private LayerMask obstructionMask = ~0;
+    [SerializeField] LayerMask _obstructionMask = ~0;
 
-    private float _yaw;
-    private float _pitch = 20f;
-    private Vector3 _smoothVelocity;
+    float _yaw;
+    float _pitch = 20f;
+    Vector3 _smoothVelocity;
 
-    private void Start()
+    void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        if (followPoint != null)
-            _yaw = followPoint.eulerAngles.y;
+        if (_followPoint != null)
+            _yaw = _followPoint.eulerAngles.y;
     }
 
-    private void LateUpdate()
+    void LateUpdate()
     {
-        if (followPoint == null || player == null) return;
+        if (_followPoint == null || _player == null) return;
 
-        Vector2 look = player.LookInput;
-        _yaw   += look.x * sensitivity;
-        _pitch -= look.y * sensitivity;
-        _pitch  = Mathf.Clamp(_pitch, minPitch, maxPitch);
+        Vector2 look = _player.LookInput;
+        _yaw   += look.x * _sensitivity;
+        _pitch -= look.y * _sensitivity;
+        _pitch  = Mathf.Clamp(_pitch, _minPitch, _maxPitch);
 
-        Vector3 pivot = followPoint.position + Vector3.up * heightOffset;
+        Vector3 pivot      = _followPoint.position + Vector3.up * _heightOffset;
         Quaternion rotation = Quaternion.Euler(_pitch, _yaw, 0f);
-        Vector3 desiredPos  = pivot + rotation * new Vector3(0f, 0f, -distance);
+        Vector3 desiredPos  = pivot + rotation * new Vector3(0f, 0f, -_distance);
 
-        // Obstacle avoidance: pull camera in if something blocks the line to character
         if (Physics.SphereCast(pivot, 0.2f, (desiredPos - pivot).normalized,
-            out RaycastHit hit, distance, obstructionMask))
+            out RaycastHit hit, _distance, _obstructionMask))
         {
             desiredPos = pivot + (desiredPos - pivot).normalized * (hit.distance - 0.15f);
         }

@@ -2,16 +2,19 @@ using UnityEngine;
 using VContainer;
 using Valhail.Core;
 using Valhail.Entity;
+using Valhail.Events;
+using Valhail.Inventory;
 
 namespace Valhail.Combat
 {
     public class CombatComponent : MonoBehaviour
     {
-        [SerializeField] WeaponDefinition _weapon;
+        [Header("Default weapon (overridden at runtime by hotbar)")]
+        [SerializeField] WeaponDefinition _defaultWeapon;
         [SerializeField] HitboxComponent _hitbox;
 
         [Header("Hitbox Timing (fallback — override with Animation Events)")]
-        [Tooltip("Seconds after attack starts before hitbox opens. Use Animation Events for precise timing.")]
+        [Tooltip("Seconds after attack starts before hitbox opens.")]
         [SerializeField] float _hitboxDelay    = 0.2f;
         [Tooltip("How long the hitbox stays open.")]
         [SerializeField] float _hitboxDuration = 0.3f;
@@ -19,6 +22,7 @@ namespace Valhail.Combat
         Animator _animator;
         StatsComponent _stats;
         EventBus _eventBus;
+        WeaponDefinition _weapon;
 
         bool _attackQueued;
         bool _attack360Queued;
@@ -36,6 +40,22 @@ namespace Valhail.Combat
         {
             _animator = GetComponentInChildren<Animator>();
             _stats    = GetComponent<StatsComponent>();
+            _weapon   = _defaultWeapon;
+        }
+
+        void Start()
+        {
+            _eventBus?.Subscribe<HotbarSlotChangedEvent>(OnHotbarSlotChanged);
+        }
+
+        void OnDestroy()
+        {
+            _eventBus?.Unsubscribe<HotbarSlotChangedEvent>(OnHotbarSlotChanged);
+        }
+
+        void OnHotbarSlotChanged(HotbarSlotChangedEvent evt)
+        {
+            _weapon = evt.Item?.Definition as WeaponDefinition;
         }
 
         void Update()
@@ -116,7 +136,7 @@ namespace Valhail.Combat
 
         // Fallback: open hitbox on a timer when no Animation Events are set up.
         // Once you add OnHitboxOpen/OnHitboxClose Animation Events to the attack clips,
-        // remove the StartTimerHitbox() calls above — the relay will drive timing instead.
+        // remove the StartTimerHitbox() calls — the relay will drive timing instead.
         void StartTimerHitbox()
         {
             if (_hitbox == null) return;

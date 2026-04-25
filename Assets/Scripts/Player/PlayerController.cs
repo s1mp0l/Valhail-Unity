@@ -11,6 +11,8 @@ namespace Valhail.Player
     [RequireComponent(typeof(StatsComponent))]
     [RequireComponent(typeof(CombatComponent))]
     [RequireComponent(typeof(InventoryComponent))]
+    [RequireComponent(typeof(HotbarComponent))]
+    [RequireComponent(typeof(EquipmentComponent))]
     public class PlayerController : MonoBehaviour
     {
         [Header("Movement")]
@@ -29,6 +31,13 @@ namespace Valhail.Player
         CharacterController _controller;
         Animator _animator;
         CombatComponent _combat;
+        HotbarComponent _hotbar;
+
+        static readonly Key[] HotbarKeys =
+        {
+            Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4,
+            Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8
+        };
 
         Vector2 _moveInput;
         bool _isSprinting;
@@ -50,6 +59,7 @@ namespace Valhail.Player
             _controller = GetComponent<CharacterController>();
             _animator   = GetComponentInChildren<Animator>();
             _combat     = GetComponent<CombatComponent>();
+            _hotbar     = GetComponent<HotbarComponent>();
         }
 
         void Update()
@@ -57,6 +67,7 @@ namespace Valhail.Player
             ApplyGravityAndJump();
             HandleMovement();
             UpdateAnimator();
+            HandleHotbarInput();
         }
 
         void ApplyGravityAndJump()
@@ -113,6 +124,22 @@ namespace Valhail.Player
             float speed = _moveInput == Vector2.zero ? 0f : (_isSprinting ? 2f : 1f);
             _animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
             _animator.SetBool(IsGroundedHash, IsGrounded);
+        }
+
+        void HandleHotbarInput()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return;
+
+            for (int i = 0; i < HotbarKeys.Length; i++)
+                if (keyboard[HotbarKeys[i]].wasPressedThisFrame)
+                    _hotbar.SelectSlot(i);
+
+            float scroll = Mouse.current?.scroll.ReadValue().y ?? 0f;
+            if (scroll > 0f)
+                _hotbar.SelectSlot((_hotbar.ActiveSlot - 1 + HotbarComponent.SlotCount) % HotbarComponent.SlotCount);
+            else if (scroll < 0f)
+                _hotbar.SelectSlot((_hotbar.ActiveSlot + 1) % HotbarComponent.SlotCount);
         }
 
         // ── Input System callbacks (PlayerInput → SendMessages) ─────────────

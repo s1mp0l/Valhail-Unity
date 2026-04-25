@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c15914f7d373c674ca5b0cf16ae42041, type: 3}
   m_Name: Entity_Player
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.Entity.EntityDefinition
-  DisplayName: 
+  DisplayName: Player
   Faction: 0
   MaxHealth: 100
   MaxStamina: 100

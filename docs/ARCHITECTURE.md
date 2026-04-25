@@ -289,15 +289,19 @@ These apply from the start, even before NGO is added:
 
 ## Implementation Order (MVP)
 
-Phase 1 — Foundation
-- [ ] Bootstrap scene + VContainer setup
-- [ ] EventBus
-- [ ] Entity + StatsComponent + IDamageable
-- [ ] ItemDefinition SO + ItemInstance
-- [ ] InventoryComponent + IInventory
+Phase 1 — Foundation ✅
+- [x] Bootstrap scene + VContainer setup (GameLifetimeScope in SampleScene)
+- [x] EventBus
+- [x] Entity + StatsComponent + IDamageable + FactionType + DamageInfo
+- [x] ItemDefinition SO + ItemInstance + ItemType
+- [x] InventoryComponent + IInventory
 
-Phase 2 — Core Loop
-- [ ] CombatComponent + HitboxComponent (refactor ValhailController)
+Phase 2 — Core Loop (partial)
+- [x] CombatComponent + HitboxComponent + AnimationEventRelay
+- [x] PlayerController (renamed from ValhailController)
+- [x] WeaponDefinition SO
+- [ ] EquipmentComponent + HotbarComponent  ← IN PROGRESS
+- [ ] InventoryUI + HotbarUI                ← IN PROGRESS
 - [ ] MobController + basic AI states (Idle, Chase, Attack, Dead)
 - [ ] LootTable + item drop on death
 - [ ] RecipeDefinition + CraftingService + basic workbench
@@ -310,11 +314,10 @@ Phase 3 — World & Building
 - [ ] BuildManager + BuildingPiece + SnapPoint
 - [ ] InteractivePiece (chest, workbench)
 
-Phase 4 — UI
-- [ ] HotbarUI + EquipmentComponent
-- [ ] InventoryUI
+Phase 4 — UI Polish
 - [ ] CraftingUI
-- [ ] HUD (health, stamina)
+- [ ] HUD (health, stamina bars)
+- [ ] Map
 
 Phase 5 — Multiplayer (NGO)
 - [ ] NetworkManager setup + lobby

@@ -1686,6 +1686,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 254759321}
   m_SourcePrefab: {fileID: 100100000, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+--- !u!114 &892531589 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 208287548}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!1 &1196368754
 GameObject:
   m_ObjectHideFlags: 0
@@ -2372,13 +2383,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarUI
   _slots:
   - {fileID: 1822149575}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1828653377}
+  - {fileID: 1886203354}
+  - {fileID: 2066407569}
+  - {fileID: 2138216922}
+  - {fileID: 1992281645}
+  - {fileID: 1703344292}
+  - {fileID: 892531589}
 --- !u!1001 &1588090062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2733,6 +2744,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7997142622293007449, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
   m_PrefabInstance: {fileID: 1703344290}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1703344292 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 1703344290}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!224 &1822149574 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7997142622293007449, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
@@ -2851,6 +2873,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7997142622293007449, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
   m_PrefabInstance: {fileID: 1828653375}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1828653377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 1828653375}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!1001 &1886203352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2953,6 +2986,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7997142622293007449, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
   m_PrefabInstance: {fileID: 1886203352}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1886203354 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 1886203352}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
+--- !u!114 &1992281645 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 1588090062}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!1 &1996352902
 GameObject:
   m_ObjectHideFlags: 0
@@ -3184,6 +3239,17 @@ MonoBehaviour:
   _icon: {fileID: 1699888276}
   _quantityText: {fileID: 1996352904}
   _emptyOverlay: {fileID: 654228150}
+--- !u!114 &2066407569 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 578585309}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!1001 &2138216920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3286,6 +3352,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7997142622293007449, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
   m_PrefabInstance: {fileID: 2138216920}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2138216922 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1523921369486886157, guid: c93c6b09b3b50de479e6f72084104880, type: 3}
+  m_PrefabInstance: {fileID: 2138216920}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
 --- !u!1001 &5531009541406929054
 PrefabInstance:
   m_ObjectHideFlags: 0

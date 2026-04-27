@@ -109,14 +109,12 @@ namespace Valhail.Combat
                 _animator.SetTrigger(AttackHash);
                 IsAttacking = true;
                 ConsumeStamina();
-                StartTimerHitbox();
             }
             else if (_attack360Queued && CanAttack())
             {
                 _animator.SetTrigger(Attack360Hash);
                 IsAttacking = true;
                 ConsumeStamina();
-                StartTimerHitbox();
             }
 
             _attackQueued = _attack360Queued = false;
@@ -132,16 +130,6 @@ namespace Valhail.Combat
         {
             if (_stats != null && _weapon != null)
                 _stats.UseStamina(_weapon.StaminaCost);
-        }
-
-        // Fallback: open hitbox on a timer when no Animation Events are set up.
-        // Once you add OnHitboxOpen/OnHitboxClose Animation Events to the attack clips,
-        // remove the StartTimerHitbox() calls — the relay will drive timing instead.
-        void StartTimerHitbox()
-        {
-            if (_hitbox == null) return;
-            StopAllCoroutines();
-            StartCoroutine(TimerHitboxRoutine());
         }
 
         System.Collections.IEnumerator TimerHitboxRoutine()

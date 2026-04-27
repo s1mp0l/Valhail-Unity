@@ -11,6 +11,9 @@ namespace Valhail.Inventory
     {
         [SerializeField] int _capacity = 24;
 
+        [Header("Debug — pre-populate inventory for testing")]
+        [SerializeField] ItemDefinition[] _debugItems;
+
         readonly List<ItemInstance> _items = new();
         EventBus _eventBus;
 
@@ -18,6 +21,15 @@ namespace Valhail.Inventory
 
         [Inject]
         public void Construct(EventBus eventBus) => _eventBus = eventBus;
+
+        void Awake()
+        {
+            if (_debugItems == null) return;
+            foreach (var def in _debugItems)
+            {
+                if (def != null) _items.Add(new ItemInstance(def));
+            }
+        }
 
         public bool AddItem(ItemInstance item)
         {

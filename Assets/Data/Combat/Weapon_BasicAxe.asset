@@ -17,9 +17,9 @@ MonoBehaviour:
   Type: 0
   Weight: 1
   MaxStackSize: 1
-  HasDurability: 0
+  HasDurability: 1
   MaxDurability: 100
-  Damage: 20
+  Damage: 30
   StaminaCost: 15
   KnockbackForce: 3
   DamageType: 0

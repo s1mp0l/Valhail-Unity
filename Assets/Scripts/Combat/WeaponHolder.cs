@@ -14,6 +14,8 @@ namespace Valhail.Combat
         HotbarComponent _hotbar;
         GameObject _currentWeaponGO;
 
+        public HitboxComponent CurrentHitbox { get; private set; }
+
         [Inject]
         public void Construct(EventBus eventBus, HotbarComponent hotbar)
         {
@@ -39,6 +41,7 @@ namespace Valhail.Combat
             {
                 Destroy(_currentWeaponGO);
                 _currentWeaponGO = null;
+                CurrentHitbox = null;
             }
 
             if (def?.Prefab == null || _handBone == null) return;
@@ -47,6 +50,24 @@ namespace Valhail.Combat
             _currentWeaponGO.transform.SetLocalPositionAndRotation(
                 def.GripOffset,
                 Quaternion.Euler(def.GripRotation));
+
+            CurrentHitbox = _currentWeaponGO.GetComponentInChildren<HitboxComponent>()
+                         ?? CreateHitbox(_currentWeaponGO.transform, def);
+        }
+
+        // Creates a fallback hitbox when the prefab has no HitboxComponent.
+        // Add a properly-sized HitboxComponent child to each weapon prefab to override this.
+        static HitboxComponent CreateHitbox(Transform weaponRoot, WeaponDefinition def)
+        {
+            var go = new GameObject("Hitbox");
+            go.transform.SetParent(weaponRoot, false);
+
+            var col = go.AddComponent<BoxCollider>();
+            col.isTrigger = true;
+            col.size   = def.HitboxSize;
+            col.center = def.HitboxOffset;
+
+            return go.AddComponent<HitboxComponent>();
         }
     }
 }

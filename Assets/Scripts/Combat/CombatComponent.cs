@@ -9,9 +9,8 @@ namespace Valhail.Combat
 {
     public class CombatComponent : MonoBehaviour
     {
-        [Header("Default weapon (overridden at runtime by hotbar)")]
+        [Header("Default weapon (unarmed fallback)")]
         [SerializeField] WeaponDefinition _defaultWeapon;
-        [SerializeField] HitboxComponent _hitbox;
 
         [Header("Hitbox Timing (fallback — override with Animation Events)")]
         [Tooltip("Seconds after attack starts before hitbox opens.")]
@@ -22,6 +21,7 @@ namespace Valhail.Combat
         Animator _animator;
         StatsComponent _stats;
         EventBus _eventBus;
+        WeaponHolder _weaponHolder;
         WeaponDefinition _weapon;
 
         bool _attackQueued;
@@ -34,7 +34,11 @@ namespace Valhail.Combat
         static readonly int Attack360Hash = Animator.StringToHash("Attack360");
 
         [Inject]
-        public void Construct(EventBus eventBus) => _eventBus = eventBus;
+        public void Construct(EventBus eventBus, WeaponHolder weaponHolder)
+        {
+            _eventBus     = eventBus;
+            _weaponHolder = weaponHolder;
+        }
 
         void Awake()
         {
@@ -70,17 +74,19 @@ namespace Valhail.Combat
         // Called by AnimationEventRelay from animation clips
         public void OpenHitbox()
         {
-            if (_hitbox == null) return;
-            _hitbox.Activate(new DamageInfo
+            var hitbox = _weaponHolder?.CurrentHitbox;
+            if (hitbox == null) return;
+
+            hitbox.Activate(new DamageInfo
             {
-                Amount    = _weapon != null ? _weapon.Damage : 10f,
-                Type      = _weapon != null ? _weapon.DamageType : DamageType.Physical,
+                Amount    = _weapon != null ? _weapon.Damage        : 10f,
+                Type      = _weapon != null ? _weapon.DamageType    : DamageType.Physical,
                 Knockback = _weapon != null ? _weapon.KnockbackForce : 0f,
                 Source    = gameObject
             });
         }
 
-        public void CloseHitbox() => _hitbox?.Deactivate();
+        public void CloseHitbox() => _weaponHolder?.CurrentHitbox?.Deactivate();
 
         void TrackAttackState()
         {
@@ -92,7 +98,7 @@ namespace Valhail.Combat
             if (!inAttack)
             {
                 IsAttacking = false;
-                _hitbox?.Deactivate();
+                CloseHitbox();
             }
         }
 

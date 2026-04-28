@@ -24,5 +24,7 @@ MonoBehaviour:
   KnockbackForce: 15
   DamageType: 0
   Prefab: {fileID: 919132149155446097, guid: 159fca2043e05c64f8d37b88d928dd54, type: 3}
-  GripOffset: {x: 0, y: 0, z: 1}
+  GripOffset: {x: 0, y: 0, z: 0}
   GripRotation: {x: 0, y: 0, z: 0}
+  HitboxSize: {x: 0.15, y: 0.7, z: 0.15}
+  HitboxOffset: {x: 0, y: 0.35, z: 0}

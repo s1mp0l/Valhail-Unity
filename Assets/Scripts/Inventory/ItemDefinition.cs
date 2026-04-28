@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Valhail.Inventory
 {
-    public enum ItemType { Weapon, Tool, Armor, Resource, Consumable, BuildingPiece }
+    public enum ItemType { Tool, Armor, Resource, Consumable, BuildingPiece }
 
     [CreateAssetMenu(fileName = "Item_New", menuName = "Valhail/Inventory/Item Definition")]
     public class ItemDefinition : ScriptableObject

@@ -10,16 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e3873718f544e8542891471b2582faf0, type: 3}
-  m_Name: Weapon_Sword
+  m_Name: Weapon_BasicKnife
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.WeaponDefinition
-  DisplayName: Basic Sword
-  Icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  DisplayName: Basic Knife
+  Icon: {fileID: 21300000, guid: 99174e2382adce945823498de0b676d9, type: 3}
   Type: 0
   Weight: 1
   MaxStackSize: 1
   HasDurability: 1
   MaxDurability: 100
-  Damage: 20
-  StaminaCost: 10
-  KnockbackForce: 2
+  Damage: 10
+  StaminaCost: 5
+  KnockbackForce: 1
   DamageType: 0
+  Prefab: {fileID: 919132149155446097, guid: 0a79f8d299b911548b6c841c9084f729, type: 3}
+  GripOffset: {x: 0, y: 0, z: 0}
+  GripRotation: {x: 90, y: 180, z: 0}

@@ -12,5 +12,10 @@ namespace Valhail.Combat
         [Min(0f)] public float StaminaCost = 15f;
         [Min(0f)] public float KnockbackForce = 3f;
         public DamageType DamageType = DamageType.Physical;
+
+        [Header("Visuals")]
+        public GameObject Prefab;
+        public Vector3 GripOffset;
+        public Vector3 GripRotation;
     }
 }

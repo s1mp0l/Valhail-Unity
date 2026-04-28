@@ -31,9 +31,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2113645816557608929}
   - {fileID: 7746946832110596579}
   - {fileID: 3826844011921586429}
+  - {fileID: 2113645816557608929}
   - {fileID: 3307070404553450200}
   - {fileID: 2161970936928672986}
   m_Father: {fileID: 0}
@@ -96,7 +96,7 @@ MonoBehaviour:
   _icon: {fileID: 5382386838055493103}
   _quantityText: {fileID: 5590121791528268674}
   _emptyOverlay: {fileID: 4451993543141545235}
-  _activeHighlight: {fileID: 0}
+  _activeHighlight: {fileID: 8062788722555789917}
   _keyLabel: {fileID: 4236979315571173598}
 --- !u!1 &4451993543141545235
 GameObject:
@@ -505,7 +505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.22745098}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

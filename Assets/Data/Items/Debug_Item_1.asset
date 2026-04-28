@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.Inventory.ItemDefinition
   DisplayName: Debug Item 1
   Icon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  Type: 3
+  Type: 1
   Weight: 2
   MaxStackSize: 20
   HasDurability: 0

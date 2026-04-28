@@ -26,6 +26,7 @@ namespace Valhail.Bootstrap
             builder.RegisterComponentInHierarchy<InventoryComponent>();
             builder.RegisterComponentInHierarchy<HotbarComponent>();
             builder.RegisterComponentInHierarchy<EquipmentComponent>();
+            builder.RegisterComponentInHierarchy<WeaponHolder>();
 
             // UI
             builder.RegisterComponentInHierarchy<InventoryUI>();

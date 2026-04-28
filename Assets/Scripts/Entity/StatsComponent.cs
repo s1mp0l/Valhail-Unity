@@ -8,12 +8,13 @@ namespace Valhail.Entity
     public class StatsComponent : MonoBehaviour, IDamageable
     {
         [SerializeField] EntityDefinition _definition;
+        [SerializeField] float _staminaRegenRate = 5f;
 
         EventBus _eventBus;
 
-        public float MaxHealth => _definition.MaxHealth;
+        public float MaxHealth  => _definition.MaxHealth;
         public float MaxStamina => _definition.MaxStamina;
-        public float Health { get; private set; }
+        public float Health  { get; private set; }
         public float Stamina { get; private set; }
         public bool IsAlive => Health > 0f;
 
@@ -28,8 +29,17 @@ namespace Valhail.Entity
                     "Create one via Assets/Data/Entities and assign it in the Inspector.", this);
                 return;
             }
-            Health = _definition.MaxHealth;
+            Health  = _definition.MaxHealth;
             Stamina = _definition.MaxStamina;
+        }
+
+        void Update()
+        {
+            if (Stamina < MaxStamina)
+            {
+                Stamina = Mathf.Min(MaxStamina, Stamina + _staminaRegenRate * Time.deltaTime);
+                NotifyChanged();
+            }
         }
 
         public void TakeDamage(DamageInfo info)
@@ -39,22 +49,41 @@ namespace Valhail.Entity
             Health = Mathf.Max(0f, Health - info.Amount);
             _eventBus.Publish(new DamageReceivedEvent
             {
-                Entity = gameObject,
-                Amount = info.Amount,
+                Entity          = gameObject,
+                Amount          = info.Amount,
                 RemainingHealth = Health
             });
+            NotifyChanged();
 
             if (!IsAlive)
                 _eventBus.Publish(new EntityDiedEvent { Entity = gameObject, Position = transform.position });
         }
 
-        public void Heal(float amount) =>
+        public void Heal(float amount)
+        {
             Health = Mathf.Min(MaxHealth, Health + amount);
+            NotifyChanged();
+        }
 
-        public void UseStamina(float amount) =>
+        public void UseStamina(float amount)
+        {
             Stamina = Mathf.Max(0f, Stamina - amount);
+            NotifyChanged();
+        }
 
-        public void RegenerateStamina(float amount) =>
+        public void RegenerateStamina(float amount)
+        {
             Stamina = Mathf.Min(MaxStamina, Stamina + amount);
+            NotifyChanged();
+        }
+
+        void NotifyChanged() =>
+            _eventBus?.Publish(new StatsChangedEvent
+            {
+                Health     = Health,
+                MaxHealth  = MaxHealth,
+                Stamina    = Stamina,
+                MaxStamina = MaxStamina
+            });
     }
 }

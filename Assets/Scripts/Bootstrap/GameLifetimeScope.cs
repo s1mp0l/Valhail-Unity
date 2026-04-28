@@ -31,6 +31,7 @@ namespace Valhail.Bootstrap
             // UI
             builder.RegisterComponentInHierarchy<InventoryUI>();
             builder.RegisterComponentInHierarchy<HotbarUI>();
+            builder.RegisterComponentInHierarchy<PlayerStatsUI>();
 
             // Future services:
             // builder.Register<CraftingService>(Lifetime.Singleton);

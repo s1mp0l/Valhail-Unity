@@ -5,6 +5,7 @@ namespace Valhail.Events
     public struct DamageReceivedEvent
     {
         public GameObject Entity;
+        public GameObject Attacker;
         public float Amount;
         public float RemainingHealth;
     }

@@ -14,6 +14,12 @@ namespace Valhail.Bootstrap
     // so the scope must live in the same scene as the player and UI.
     public class GameLifetimeScope : LifetimeScope
     {
+        protected override void Awake()
+        {
+            base.Awake();
+            ServiceLocator.Provide(Container.Resolve<EventBus>());
+        }
+
         protected override void Configure(IContainerBuilder builder)
         {
             // Core services

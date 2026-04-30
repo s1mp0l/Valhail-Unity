@@ -21,6 +21,12 @@ namespace Valhail.Entity
         [Inject]
         public void Construct(EventBus eventBus) => _eventBus = eventBus;
 
+        void Start()
+        {
+            // Fallback for entities not registered with VContainer (enemies, NPCs)
+            _eventBus ??= ServiceLocator.EventBus;
+        }
+
         void Awake()
         {
             if (_definition == null)
@@ -47,16 +53,17 @@ namespace Valhail.Entity
             if (!IsAlive) return;
 
             Health = Mathf.Max(0f, Health - info.Amount);
-            _eventBus.Publish(new DamageReceivedEvent
+            _eventBus?.Publish(new DamageReceivedEvent
             {
                 Entity          = gameObject,
+                Attacker        = info.Source,
                 Amount          = info.Amount,
                 RemainingHealth = Health
             });
             NotifyChanged();
 
             if (!IsAlive)
-                _eventBus.Publish(new EntityDiedEvent { Entity = gameObject, Position = transform.position });
+                _eventBus?.Publish(new EntityDiedEvent { Entity = gameObject, Position = transform.position });
         }
 
         public void Heal(float amount)

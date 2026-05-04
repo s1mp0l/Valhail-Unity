@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Valhail.Combat;
 
 namespace Valhail.Entity
 {
@@ -14,6 +15,7 @@ namespace Valhail.Entity
         PerceptionComponent _perception;
         NavMeshAgent      _agent;
         StatsComponent    _stats;
+        CombatComponent   _combat;
 
         GameObject _target;
         AIState    _state = AIState.Idle;
@@ -24,6 +26,7 @@ namespace Valhail.Entity
         static readonly FactionType[] FriendlyTargets = { }; // never attacks
 
         static readonly int AttackHash = Animator.StringToHash("Attack");
+        static readonly int SpeedHash  = Animator.StringToHash("Speed");
         Animator _animator;
 
         void Awake()
@@ -32,6 +35,7 @@ namespace Valhail.Entity
             _perception = GetComponent<PerceptionComponent>();
             _agent      = GetComponent<NavMeshAgent>();
             _stats      = GetComponent<StatsComponent>();
+            _combat     = GetComponent<CombatComponent>();
             _animator   = GetComponentInChildren<Animator>();
         }
 
@@ -45,6 +49,8 @@ namespace Valhail.Entity
 
             _attackTimer -= Time.deltaTime;
 
+            UpdateAnimator();
+
             switch (_state)
             {
                 case AIState.Idle:   TickIdle();   break;
@@ -52,6 +58,20 @@ namespace Valhail.Entity
                 case AIState.Attack: TickAttack(); break;
                 case AIState.Flee:   TickFlee();   break;
             }
+        }
+
+        void UpdateAnimator()
+        {
+            if (_animator == null) return;
+            
+            float speed = 0f;
+            if (_agent.hasPath && _agent.velocity.sqrMagnitude > 0.01f)
+            {
+                // 1.0 for walk, 2.0 for run/sprint (matching PlayerController convention)
+                speed = _agent.velocity.magnitude > _agent.speed * 0.6f ? 2f : 1f;
+            }
+            
+            _animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
         }
 
         // Called by EntityController when this entity takes a hit
@@ -118,7 +138,10 @@ namespace Valhail.Entity
             if (_attackTimer <= 0f)
             {
                 _attackTimer = _attackCooldown;
-                _animator?.SetTrigger(AttackHash);
+                if (_combat != null)
+                    _combat.QueueAttack();
+                else
+                    _animator?.SetTrigger(AttackHash);
             }
         }
 

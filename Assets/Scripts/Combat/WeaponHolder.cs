@@ -17,7 +17,7 @@ namespace Valhail.Combat
         public HitboxComponent CurrentHitbox { get; private set; }
 
         [Inject]
-        public void Construct(EventBus eventBus, HotbarComponent hotbar)
+        public void Construct(EventBus eventBus, HotbarComponent hotbar = null)
         {
             _eventBus = eventBus;
             _hotbar   = hotbar;
@@ -25,8 +25,11 @@ namespace Valhail.Combat
 
         void Start()
         {
-            _eventBus.Subscribe<HotbarSlotChangedEvent>(OnHotbarChanged);
-            EquipWeapon(_hotbar.ActiveItem?.Definition as WeaponDefinition);
+            if (_eventBus != null)
+                _eventBus.Subscribe<HotbarSlotChangedEvent>(OnHotbarChanged);
+                
+            if (_hotbar != null)
+                EquipWeapon(_hotbar.ActiveItem?.Definition as WeaponDefinition);
         }
 
         void OnDestroy() =>
@@ -35,7 +38,7 @@ namespace Valhail.Combat
         void OnHotbarChanged(HotbarSlotChangedEvent evt) =>
             EquipWeapon(evt.Item?.Definition as WeaponDefinition);
 
-        void EquipWeapon(WeaponDefinition def)
+        public void EquipWeapon(WeaponDefinition def)
         {
             if (_currentWeaponGO != null)
             {

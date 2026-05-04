@@ -1,15 +1,16 @@
+using UnityEngine;
 using Valhail.Inventory;
 
 namespace Valhail.Events
 {
     public struct InventoryChangedEvent
     {
-        public int EntityInstanceId;
+        public EntityId EntityInstanceId;
     }
 
     public struct ItemEquippedEvent
     {
-        public int EntityInstanceId;
+        public EntityId EntityInstanceId;
         public EquipmentSlot Slot;
         public ItemInstance Item;
     }

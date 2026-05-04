@@ -22,7 +22,7 @@ namespace Valhail.Inventory
             _equipped[slot] = item;
             _eventBus.Publish(new ItemEquippedEvent
             {
-                EntityInstanceId = gameObject.GetInstanceID(),
+                EntityInstanceId = gameObject.GetEntityId(),
                 Slot = slot,
                 Item = item
             });
@@ -34,7 +34,7 @@ namespace Valhail.Inventory
             _equipped.Remove(slot);
             _eventBus.Publish(new ItemEquippedEvent
             {
-                EntityInstanceId = gameObject.GetInstanceID(),
+                EntityInstanceId = gameObject.GetEntityId(),
                 Slot = slot,
                 Item = null
             });

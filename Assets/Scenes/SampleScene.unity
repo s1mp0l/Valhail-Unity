@@ -248,6 +248,132 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
+--- !u!1 &76494861
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 76494862}
+  - component: {fileID: 76494864}
+  - component: {fileID: 76494863}
+  - component: {fileID: 76494865}
+  m_Layer: 0
+  m_Name: Terrain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &76494862
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76494861}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -500, y: 0, z: -500}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1513086967}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!154 &76494863
+TerrainCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76494861}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_TerrainData: {fileID: 15600000, guid: 822b832bc4ac0984b9ba2cc5ed448ebd, type: 2}
+  m_EnableTreeColliders: 1
+--- !u!218 &76494864
+Terrain:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76494861}
+  m_Enabled: 1
+  serializedVersion: 6
+  m_TerrainData: {fileID: 15600000, guid: 822b832bc4ac0984b9ba2cc5ed448ebd, type: 2}
+  m_TreeDistance: 5000
+  m_TreeBillboardDistance: 50
+  m_TreeCrossFadeLength: 5
+  m_TreeMaximumFullLODCount: 50
+  m_DetailObjectDistance: 80
+  m_DetailObjectDensity: 1
+  m_HeightmapPixelError: 5
+  m_SplatMapDistance: 1000
+  m_HeightmapMinimumLODSimplification: 0
+  m_HeightmapMaximumLOD: 0
+  m_ShadowCastingMode: 2
+  m_DrawHeightmap: 1
+  m_DrawInstanced: 0
+  m_DrawTreesAndFoliage: 1
+  m_StaticShadowCaster: 0
+  m_IgnoreQualitySettings: 0
+  m_ReflectionProbeUsage: 1
+  m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
+  m_BakeLightProbesForTrees: 1
+  m_PreserveTreePrototypeLayers: 0
+  m_DeringLightProbesForTrees: 1
+  m_ReceiveGI: 1
+  m_ScaleInLightmap: 0.0256
+  m_LightmapParameters: {fileID: 15203, guid: 0000000000000000f000000000000000, type: 0}
+  m_GroupingID: 0
+  m_RenderingLayerMask: 1
+  m_AllowAutoConnect: 1
+  m_EnableHeightmapRayTracing: 1
+  m_EnableTreesAndDetailsRayTracing: 0
+  m_TreeMotionVectorModeOverride: 3
+--- !u!114 &76494865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76494861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 5fe2add1a731ce846ad9e02375ed5210, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1001 &123997406
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361,6 +487,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 609936161b894d1459d4d2d3f8c41d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.ItemSlotUI
+--- !u!1 &194590721 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1780898635400891408, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+  m_PrefabInstance: {fileID: 594977603}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &196612102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -830,9 +961,11 @@ MonoBehaviour:
   _walkSpeed: 2.5
   _runSpeed: 5.5
   _rotationSmoothTime: 0.12
+  _sprintStaminaCost: 15
   _jumpHeight: 1.2
   _gravity: -15
   _jumpPrepTime: 0.3
+  _jumpStaminaCost: 10
   _cameraTransform: {fileID: 330585546}
 --- !u!114 &236500316
 MonoBehaviour:
@@ -863,8 +996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.CombatComponent
   _defaultWeapon: {fileID: 11400000, guid: 8d6bada65cb866f459223dfe2ea7d02c, type: 2}
-  _hitboxDelay: 0.2
-  _hitboxDuration: 0.3
+  _fallbackHitbox: {fileID: 0}
 --- !u!114 &236500318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -960,7 +1092,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!4 &236500322
 Transform:
   m_ObjectHideFlags: 0
@@ -970,7 +1102,7 @@ Transform:
   m_GameObject: {fileID: 236500314}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1061,7 +1193,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 254759314}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
   m_Controller: {fileID: 9100000, guid: c852c7b69bab4fa4194aaa974f8da773, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
@@ -1456,6 +1588,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d7b8d3f72ebd044dba38bf69e0e0191, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.HotbarSlotUI
+--- !u!4 &368916856 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2303697167451956485, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+  m_PrefabInstance: {fileID: 594977603}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &374136429 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3978807948543673902, guid: 9d713dbca437a8247bbd2d070ee2bdda, type: 3}
@@ -1691,6 +1828,33 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &436348755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1771948712821033079, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+  m_PrefabInstance: {fileID: 594977603}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &436348758
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436348755}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 8624151ff76b77c489cd541f6427435f, type: 3}
+  m_Controller: {fileID: 9100000, guid: b023e50d483e6634a84db5d1d75d8a63, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &454068680
 GameObject:
   m_ObjectHideFlags: 0
@@ -1916,7 +2080,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -4, y: -4}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &486302298
 MonoBehaviour:
@@ -1938,7 +2102,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2062,13 +2226,23 @@ PrefabInstance:
       value: P_Skeleton_Variant_1_A
       objectReference: {fileID: 0}
     - target: {fileID: 4980129786031623376, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c852c7b69bab4fa4194aaa974f8da773, type: 2}
+    - target: {fileID: 4980129786031623376, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1780898635400891408, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1348361862}
+    - targetCorrespondingSourceObject: {fileID: 1771948712821033079, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 436348758}
   m_SourcePrefab: {fileID: 100100000, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
 --- !u!1 &596420477
 GameObject:
@@ -2086,6 +2260,8 @@ GameObject:
   - component: {fileID: 596420485}
   - component: {fileID: 596420484}
   - component: {fileID: 596420483}
+  - component: {fileID: 596420487}
+  - component: {fileID: 596420486}
   m_Layer: 0
   m_Name: EntityHostile 1
   m_TagString: Untagged
@@ -2102,11 +2278,12 @@ Transform:
   m_GameObject: {fileID: 596420477}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 10, y: 0, z: 4}
+  m_LocalPosition: {x: 6.56, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1348361860}
+  - {fileID: 2035067079}
   m_Father: {fileID: 1513086967}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &596420479
@@ -2171,7 +2348,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &596420483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2225,6 +2402,33 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 51
+--- !u!114 &596420486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596420477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9472d8d657f1fd4ea1d7723762819aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.WeaponHolder
+  _handBone: {fileID: 368916856}
+--- !u!114 &596420487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596420477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7219602d5b506548953d3f2f5bf27f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.CombatComponent
+  _defaultWeapon: {fileID: 11400000, guid: 0fe6dbefd011280478f370df02dcb871, type: 2}
+  _fallbackHitbox: {fileID: 0}
 --- !u!1001 &610202783
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3152,7 +3356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3160,7 +3364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalRotation.x
@@ -3168,7 +3372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
       propertyPath: m_LocalRotation.z
@@ -3746,132 +3950,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d713dbca437a8247bbd2d070ee2bdda, type: 3}
---- !u!1 &1051478498
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1051478499}
-  - component: {fileID: 1051478501}
-  - component: {fileID: 1051478500}
-  - component: {fileID: 1051478502}
-  m_Layer: 0
-  m_Name: Terrain
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
---- !u!4 &1051478499
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051478498}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -500, y: 0, z: -500}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1513086967}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!154 &1051478500
-TerrainCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051478498}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_TerrainData: {fileID: 15600000, guid: a22cf4d00fd782e428417a11d6bdf3e2, type: 2}
-  m_EnableTreeColliders: 1
---- !u!218 &1051478501
-Terrain:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051478498}
-  m_Enabled: 1
-  serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: a22cf4d00fd782e428417a11d6bdf3e2, type: 2}
-  m_TreeDistance: 5000
-  m_TreeBillboardDistance: 50
-  m_TreeCrossFadeLength: 5
-  m_TreeMaximumFullLODCount: 50
-  m_DetailObjectDistance: 80
-  m_DetailObjectDensity: 1
-  m_HeightmapPixelError: 5
-  m_SplatMapDistance: 1000
-  m_HeightmapMinimumLODSimplification: 0
-  m_HeightmapMaximumLOD: 0
-  m_ShadowCastingMode: 2
-  m_DrawHeightmap: 1
-  m_DrawInstanced: 0
-  m_DrawTreesAndFoliage: 1
-  m_StaticShadowCaster: 0
-  m_IgnoreQualitySettings: 0
-  m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
-  m_BakeLightProbesForTrees: 1
-  m_PreserveTreePrototypeLayers: 0
-  m_DeringLightProbesForTrees: 1
-  m_ReceiveGI: 1
-  m_ScaleInLightmap: 0.0256
-  m_LightmapParameters: {fileID: 15203, guid: 0000000000000000f000000000000000, type: 0}
-  m_GroupingID: 0
-  m_RenderingLayerMask: 1
-  m_AllowAutoConnect: 1
-  m_EnableHeightmapRayTracing: 1
-  m_EnableTreesAndDetailsRayTracing: 0
-  m_TreeMotionVectorModeOverride: 3
---- !u!114 &1051478502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1051478498}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
-  m_SerializedVersion: 0
-  m_AgentTypeID: 0
-  m_CollectObjects: 0
-  m_Size: {x: 10, y: 10, z: 10}
-  m_Center: {x: 0, y: 2, z: 0}
-  m_LayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_UseGeometry: 0
-  m_DefaultArea: 0
-  m_GenerateLinks: 0
-  m_IgnoreNavMeshAgent: 1
-  m_IgnoreNavMeshObstacle: 1
-  m_OverrideTileSize: 0
-  m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
-  m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 7f6ac2790abe22e4e9bd5799076dab70, type: 2}
-  m_BuildHeightMesh: 0
 --- !u!1 &1054559258
 GameObject:
   m_ObjectHideFlags: 0
@@ -4591,6 +4669,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1440260670929770154, guid: c287183caacfdfe4e8ab9fb1b7f442d5, type: 3}
   m_PrefabInstance: {fileID: 594977603}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1348361862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194590721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ad2e889480d954d90381f909aa7a35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.AnimationEventRelay
 --- !u!1001 &1350100813
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5095,11 +5185,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1051478499}
   - {fileID: 1422483235}
   - {fileID: 596420478}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 76494862}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1559115672 stripped
@@ -5207,7 +5297,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6131,6 +6221,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 609936161b894d1459d4d2d3f8c41d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Valhail.UI.ItemSlotUI
+--- !u!1 &2035067078
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2035067079}
+  - component: {fileID: 2035067081}
+  - component: {fileID: 2035067080}
+  m_Layer: 0
+  m_Name: Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2035067079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035067078}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 596420478}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2035067080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035067078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03d78fe93882f943a2f7ca8e6adb4dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Valhail.Combat.HitboxComponent
+--- !u!136 &2035067081
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035067078}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!224 &2036715722 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3978807948543673902, guid: 9d713dbca437a8247bbd2d070ee2bdda, type: 3}

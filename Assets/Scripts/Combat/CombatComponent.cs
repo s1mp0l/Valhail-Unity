@@ -12,11 +12,8 @@ namespace Valhail.Combat
         [Header("Default weapon (unarmed fallback)")]
         [SerializeField] WeaponDefinition _defaultWeapon;
 
-        [Header("Hitbox Timing (fallback — override with Animation Events)")]
-        [Tooltip("Seconds after attack starts before hitbox opens.")]
-        [SerializeField] float _hitboxDelay    = 0.2f;
-        [Tooltip("How long the hitbox stays open.")]
-        [SerializeField] float _hitboxDuration = 0.3f;
+        [Header("References")]
+        [SerializeField] HitboxComponent _fallbackHitbox;
 
         Animator _animator;
         StatsComponent _stats;
@@ -26,7 +23,6 @@ namespace Valhail.Combat
 
         bool _attackQueued;
         bool _attack360Queued;
-        bool _usingTimerHitbox;
 
         public bool IsAttacking { get; private set; }
 
@@ -34,7 +30,7 @@ namespace Valhail.Combat
         static readonly int Attack360Hash = Animator.StringToHash("Attack360");
 
         [Inject]
-        public void Construct(EventBus eventBus, WeaponHolder weaponHolder)
+        public void Construct(EventBus eventBus, WeaponHolder weaponHolder = null)
         {
             _eventBus     = eventBus;
             _weaponHolder = weaponHolder;
@@ -45,11 +41,21 @@ namespace Valhail.Combat
             _animator = GetComponentInChildren<Animator>();
             _stats    = GetComponent<StatsComponent>();
             _weapon   = _defaultWeapon;
+            
+            // Try to find a hitbox if none assigned
+            if (_fallbackHitbox == null)
+                _fallbackHitbox = GetComponentInChildren<HitboxComponent>();
         }
 
         void Start()
         {
             _eventBus?.Subscribe<HotbarSlotChangedEvent>(OnHotbarSlotChanged);
+            
+            // If we have a default weapon and no hotbar (or just as initialization), equip it
+            if (_weaponHolder != null && _defaultWeapon != null)
+            {
+                _weaponHolder.EquipWeapon(_defaultWeapon);
+            }
         }
 
         void OnDestroy()
@@ -74,7 +80,7 @@ namespace Valhail.Combat
         // Called by AnimationEventRelay from animation clips
         public void OpenHitbox()
         {
-            var hitbox = _weaponHolder?.CurrentHitbox;
+            var hitbox = _weaponHolder?.CurrentHitbox ?? _fallbackHitbox;
             if (hitbox == null) return;
 
             hitbox.Activate(new DamageInfo
@@ -86,7 +92,11 @@ namespace Valhail.Combat
             });
         }
 
-        public void CloseHitbox() => _weaponHolder?.CurrentHitbox?.Deactivate();
+        public void CloseHitbox()
+        {
+            _weaponHolder?.CurrentHitbox?.Deactivate();
+            _fallbackHitbox?.Deactivate();
+        }
 
         void TrackAttackState()
         {
@@ -128,24 +138,15 @@ namespace Valhail.Combat
 
         bool CanAttack()
         {
-            float cost = _weapon != null ? _weapon.StaminaCost : 0f;
+            float cost = _weapon != null ? _weapon.StaminaCost : 10f; // Default 10 for unarmed
             return _stats == null || _stats.Stamina >= cost;
         }
 
         void ConsumeStamina()
         {
-            if (_stats != null && _weapon != null)
-                _stats.UseStamina(_weapon.StaminaCost);
+            if (_stats == null) return;
+            float cost = _weapon != null ? _weapon.StaminaCost : 10f;
+            _stats.UseStamina(cost);
         }
-
-        System.Collections.IEnumerator TimerHitboxRoutine()
-        {
-            _usingTimerHitbox = true;
-            yield return new WaitForSeconds(_hitboxDelay);
-            OpenHitbox();
-            yield return new WaitForSeconds(_hitboxDuration);
-            CloseHitbox();
-            _usingTimerHitbox = false;
         }
-    }
-}
+        }

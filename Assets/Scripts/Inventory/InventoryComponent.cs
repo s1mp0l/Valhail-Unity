@@ -80,6 +80,6 @@ namespace Valhail.Inventory
         public IReadOnlyList<ItemInstance> GetItems() => _items;
 
         void NotifyChanged() =>
-            _eventBus?.Publish(new InventoryChangedEvent { EntityInstanceId = gameObject.GetInstanceID() });
+            _eventBus?.Publish(new InventoryChangedEvent { EntityInstanceId = gameObject.GetEntityId() });
     }
 }

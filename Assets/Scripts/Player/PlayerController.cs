@@ -19,11 +19,13 @@ namespace Valhail.Player
         [SerializeField] float _walkSpeed = 2.5f;
         [SerializeField] float _runSpeed = 5.5f;
         [SerializeField] float _rotationSmoothTime = 0.12f;
+        [SerializeField] float _sprintStaminaCost = 15f;
 
         [Header("Jump")]
         [SerializeField] float _jumpHeight = 1.2f;
         [SerializeField] float _gravity = -15f;
         [SerializeField] float _jumpPrepTime = 0.3f;
+        [SerializeField] float _jumpStaminaCost = 10f;
 
         [Header("References")]
         [SerializeField] Transform _cameraTransform;
@@ -32,6 +34,7 @@ namespace Valhail.Player
         Animator _animator;
         CombatComponent _combat;
         HotbarComponent _hotbar;
+        StatsComponent _stats;
 
         static readonly Key[] HotbarKeys =
         {
@@ -60,6 +63,7 @@ namespace Valhail.Player
             _animator   = GetComponentInChildren<Animator>();
             _combat     = GetComponent<CombatComponent>();
             _hotbar     = GetComponent<HotbarComponent>();
+            _stats      = GetComponent<StatsComponent>();
         }
 
         void Update()
@@ -77,10 +81,12 @@ namespace Valhail.Player
 
             if (_jumpQueued)
             {
-                if (IsGrounded && !_combat.IsAttacking && _jumpPrepTimer < 0f)
+                bool hasStamina = _stats == null || _stats.Stamina >= _jumpStaminaCost;
+                if (IsGrounded && !_combat.IsAttacking && _jumpPrepTimer < 0f && hasStamina)
                 {
                     _animator?.SetTrigger(JumpHash);
                     _jumpPrepTimer = _jumpPrepTime;
+                    _stats?.UseStamina(_jumpStaminaCost);
                 }
                 _jumpQueued = false;
             }
@@ -98,9 +104,19 @@ namespace Valhail.Player
         void HandleMovement()
         {
             bool isLocked = _combat.IsAttacking || _jumpPrepTimer >= 0f;
+
+            // Check stamina for sprinting
+            if (_isSprinting && _stats != null && _stats.Stamina <= 0f)
+                _isSprinting = false;
+
             float targetSpeed = _moveInput == Vector2.zero || isLocked ? 0f
                 : _isSprinting ? _runSpeed
                 : _walkSpeed;
+
+            if (_isSprinting && _moveInput != Vector2.zero && !isLocked)
+            {
+                _stats?.UseStamina(_sprintStaminaCost * Time.deltaTime);
+            }
 
             if (_moveInput != Vector2.zero && !isLocked)
             {

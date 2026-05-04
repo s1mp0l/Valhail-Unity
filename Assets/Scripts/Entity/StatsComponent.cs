@@ -27,6 +27,9 @@ namespace Valhail.Entity
             _eventBus ??= ServiceLocator.EventBus;
         }
 
+        float _lastNotifiedHealth;
+        float _lastNotifiedStamina;
+
         void Awake()
         {
             if (_definition == null)
@@ -37,6 +40,8 @@ namespace Valhail.Entity
             }
             Health  = _definition.MaxHealth;
             Stamina = _definition.MaxStamina;
+            _lastNotifiedHealth = Health;
+            _lastNotifiedStamina = Stamina;
         }
 
         void Update()
@@ -44,7 +49,12 @@ namespace Valhail.Entity
             if (Stamina < MaxStamina)
             {
                 Stamina = Mathf.Min(MaxStamina, Stamina + _staminaRegenRate * Time.deltaTime);
-                NotifyChanged();
+                
+                // Only notify if there's a visible change (e.g. > 0.5%)
+                if (Mathf.Abs(Stamina - _lastNotifiedStamina) > MaxStamina * 0.005f)
+                {
+                    NotifyChanged();
+                }
             }
         }
 
@@ -53,6 +63,7 @@ namespace Valhail.Entity
             if (!IsAlive) return;
 
             Health = Mathf.Max(0f, Health - info.Amount);
+
             _eventBus?.Publish(new DamageReceivedEvent
             {
                 Entity          = gameObject,
@@ -84,13 +95,19 @@ namespace Valhail.Entity
             NotifyChanged();
         }
 
-        void NotifyChanged() =>
+        void NotifyChanged()
+        {
+            _lastNotifiedHealth = Health;
+            _lastNotifiedStamina = Stamina;
+            
             _eventBus?.Publish(new StatsChangedEvent
             {
+                EntityInstanceId = gameObject.GetEntityId(),
                 Health     = Health,
                 MaxHealth  = MaxHealth,
                 Stamina    = Stamina,
                 MaxStamina = MaxStamina
             });
+        }
     }
 }

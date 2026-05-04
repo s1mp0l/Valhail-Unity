@@ -49,8 +49,9 @@ namespace Valhail.UI
             Cursor.visible   = _panel.activeSelf;
         }
 
-        void OnInventoryChanged(InventoryChangedEvent _)
+        void OnInventoryChanged(InventoryChangedEvent evt)
         {
+            if (evt.EntityInstanceId != _inventory.gameObject.GetEntityId()) return;
             if (IsOpen) Refresh();
         }
 

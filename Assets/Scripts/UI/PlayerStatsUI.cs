@@ -22,24 +22,47 @@ namespace Valhail.UI
             _stats    = stats;
         }
 
-        void Start()
+        void OnEnable()
         {
-            _eventBus.Subscribe<StatsChangedEvent>(OnStatsChanged);
-            Refresh(_stats.Health, _stats.MaxHealth, _stats.Stamina, _stats.MaxStamina);
+            _eventBus ??= ServiceLocator.EventBus;
+            _eventBus?.Subscribe<StatsChangedEvent>(OnStatsChanged);
+            if (_stats != null)
+                Refresh(_stats.Health, _stats.MaxHealth, _stats.Stamina, _stats.MaxStamina);
         }
 
-        void OnDestroy() =>
+        void OnDisable()
+        {
             _eventBus?.Unsubscribe<StatsChangedEvent>(OnStatsChanged);
+        }
 
-        void OnStatsChanged(StatsChangedEvent evt) =>
+        void Start()
+        {
+            // Subscribe handled in OnEnable
+        }
+
+        void OnDestroy()
+        {
+            // Unsubscribe handled in OnDisable
+        }
+
+        void OnStatsChanged(StatsChangedEvent evt)
+        {
+            if (evt.EntityInstanceId != _stats.gameObject.GetEntityId()) return;
             Refresh(evt.Health, evt.MaxHealth, evt.Stamina, evt.MaxStamina);
+        }
 
         void Refresh(float health, float maxHealth, float stamina, float maxStamina)
         {
             if (_healthFill != null)
+            {
                 _healthFill.fillAmount = maxHealth > 0f ? health / maxHealth : 0f;
+                _healthFill.color = Color.red;
+            }
+
             if (_staminaFill != null)
+            {
                 _staminaFill.fillAmount = maxStamina > 0f ? stamina / maxStamina : 0f;
+            }
         }
     }
 }

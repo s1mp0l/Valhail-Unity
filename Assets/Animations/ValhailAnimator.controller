@@ -17,7 +17,7 @@ AnimatorStateMachine:
     m_Position: {x: 410, y: -20, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 62717375561840136}
-    m_Position: {x: 430, y: -290, z: 0}
+    m_Position: {x: 460, y: -260, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 8114942125741820833}
     m_Position: {x: 440, y: 270, z: 0}
@@ -123,7 +123,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 1541268315870670443, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: 98eab6a2ebc0d624f916b7437a6a37ed, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -203,7 +203,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 5556078781305250868, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: a71a211edf281b444b57e68e4132f653, type: 3}
   m_Tag: Attack
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -319,7 +319,7 @@ BlendTree:
   m_Name: Locomotion
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 3147500767308370332, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: 1244b19dfebcb9c4eb26991ca9877ce2, type: 3}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -327,7 +327,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 3067892964012406024, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: 16955989fe38edf43a375f87eb281dcd, type: 3}
     m_Threshold: 1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -335,7 +335,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -5499409766339351050, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: 2c981c7751f8acc48b71dbf6a459e511, type: 3}
     m_Threshold: 2
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -395,7 +395,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 8925355694586106464, guid: c0ffb10cf7cc9ec4d9c58a5746cedefb, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: a8d07b1885486664e9c9452a33336502, type: 3}
   m_Tag: Attack
   m_SpeedParameter: 
   m_MirrorParameter: 

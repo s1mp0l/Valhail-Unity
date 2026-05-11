@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13593a04690f2c14c988a712ba6f6765, type: 3}
+  m_Name: WorldSettings_Default
+  m_EditorClassIdentifier: Valhail.World::Valhail.World.Settings.WorldSettings
+  Seed: 12345
+  WorldRadius: 4096
+  ChunkSize: 64
+  LoadRadiusInChunks: 3
+  Height:
+    Octaves: 5
+    Persistence: 0.405
+    Lacunarity: 2.1
+    BaseScale: 500
+    Amplitude: 80
+    OceanFalloffWidth: 200
+  BiomeNoiseAScale: 600
+  BiomeNoiseBScale: 200
+  BiomeNoiseAStrength: 0.25
+  BiomeNoiseBStrength: 0.8
+  SeaLevelHeight: 0.4
+  MountainHeight: 0.78
+  MeadowsRadius: 0.2
+  PlainsRadius: 0.6
+  RimRadius: 0.95
+  SwampThreshold: 0.62
+  Biomes: []

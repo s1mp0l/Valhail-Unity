@@ -11,78 +11,76 @@ All systems are registered in the DI container at startup. They communicate via 
 ## Folder Structure
 
 ```
-Assets/Scripts/
-├── Bootstrap/
-│   ├── Bootstrapper.cs           — Scene 0 entry point, initializes all services
-│   └── GameLifetimeScope.cs      — VContainer root scope, registers all services
-├── Core/
-│   ├── EventBus.cs               — Publish<T> / Subscribe<T> / Unsubscribe<T>
-│   └── Extensions/               — Unity extension methods
-├── Events/
-│   ├── InventoryEvents.cs        — InventoryChangedEvent, ItemEquippedEvent, ...
-│   ├── CombatEvents.cs           — DamageDealtEvent, EntityDiedEvent, ...
-│   ├── BuildingEvents.cs         — PiecePlacedEvent, PieceDamagedEvent, ...
-│   └── WorldEvents.cs            — ChunkLoadedEvent, BiomeEnteredEvent, ...
-├── Entity/
-│   ├── EntityDefinition.cs       — SO: base for all living things
-│   ├── StatsComponent.cs         — health, stamina, speed, attack
-│   ├── IDamageable.cs
-│   └── FactionType.cs            — enum: Hostile / Neutral / Friendly / Boss
-├── Inventory/
-│   ├── ItemDefinition.cs         — SO: name, icon, weight, stackSize, itemType
-│   ├── ItemInstance.cs           — runtime: definition + quantity + durability
-│   ├── IInventory.cs             — AddItem / RemoveItem / HasItem / GetItems
-│   ├── InventoryComponent.cs     — implements IInventory; attach to Player/Chest/etc.
-│   ├── EquipmentComponent.cs     — weapon, helmet, chest, legs, boots slots
-│   └── HotbarComponent.cs        — quick-access subset of inventory
-├── Combat/
-│   ├── WeaponDefinition.cs       — SO: damage, range, attackSpeed, staminaCost
-│   ├── CombatComponent.cs        — attack execution, damage calculation
-│   ├── HitboxComponent.cs        — trigger collider activated by animation events
-│   └── DamageInfo.cs             — struct: damage, type, direction, knockback, source
-├── Crafting/
-│   ├── RecipeDefinition.cs       — SO: ingredients, result, requiredStation, craftTime
-│   ├── StationDefinition.cs      — SO: station type, available recipe list
-│   ├── ICraftingStation.cs
-│   ├── CraftingStationComponent.cs
-│   └── CraftingService.cs        — validates, executes crafting transactions
-├── Mobs/
-│   ├── MobDefinition.cs          — SO: extends EntityDefinition + faction + lootTable
-│   ├── LootTable.cs              — SO: weighted ItemDefinition drop list
-│   ├── MobController.cs          — orchestrates AI state machine
-│   ├── MobSpawner.cs             — spawns based on biome density
-│   └── States/
-│       ├── IMobState.cs
-│       ├── IdleState.cs
-│       ├── PatrolState.cs
-│       ├── ChaseState.cs
-│       ├── AttackState.cs
-│       └── DeadState.cs
-├── Building/
-│   ├── BuildingPieceDefinition.cs — SO: mesh, cost, category, health
-│   ├── SnapPoint.cs               — transform + connection type
-│   ├── BuildingPiece.cs           — placed piece with health and snap points
-│   ├── BuildingGhost.cs           — preview mesh, green/red validity indicator
-│   ├── BuildManager.cs            — build mode, ghost management, placement validation
-│   └── InteractivePiece.cs        — BuildingPiece + interact (chest, crafting station)
-├── World/
-│   ├── WorldSettings.cs           — SO: seed, worldSize, chunkSize, biome configs
-│   ├── BiomeDefinition.cs         — SO: terrain params, allowed mobs/resources, palette
-│   ├── WorldGenerator.cs          — generates biome map from seed (Voronoi + Perlin)
-│   ├── ChunkManager.cs            — loads/unloads chunks based on player positions
-│   ├── WorldChunk.cs              — single loaded chunk: terrain mesh + spawned objects
-│   ├── TerrainGenerator.cs        — heightmap per chunk (layered Perlin noise)
-│   └── ResourceScatter.cs         — places trees, rocks, pickups by biome density
-├── Player/
-│   ├── ValhailController.cs       — (existing) movement, jump, attack input
-│   └── PlayerService.cs           — player state access point for other systems
-├── Camera/
-│   └── ThirdPersonCamera.cs       — (existing)
-└── UI/
-    ├── InventoryUI.cs
-    ├── CraftingUI.cs
-    ├── HotbarUI.cs
-    └── HUDController.cs
+Assets/
+├── Common/
+│   └── Scripts/
+│       ├── Bootstrap/
+│       │   ├── Bootstrapper.cs         — Scene 0 entry point, initializes all services
+│       │   └── GameLifetimeScope.cs    — VContainer root scope, registers all services
+│       ├── Combat/
+│       │   ├── AnimationEventRelay.cs  — forwards animation events to CombatComponent
+│       │   ├── CombatComponent.cs      — attack execution, damage calculation
+│       │   ├── CombatEvents.cs         — DamageDealtEvent, EntityDiedEvent, ...
+│       │   ├── HitboxComponent.cs      — trigger collider activated by animation events
+│       │   ├── WeaponDefinition.cs     — SO: damage, range, attackSpeed, staminaCost
+│       │   └── WeaponHolder.cs         — equips/unequips weapon mesh on character
+│       ├── EventBus.cs                 — Publish<T> / Subscribe<T> / Unsubscribe<T>
+│       ├── ServiceLocator.cs           — temporary locator until VContainer is wired
+│       ├── HotbarUI.cs
+│       ├── HotbarSlotUI.cs
+│       ├── InventoryUI.cs
+│       ├── ItemSlotUI.cs
+│       └── PlayerStatsUI.cs
+├── Domains/
+│   ├── Entities/
+│   │   └── Scripts/
+│   │       ├── AIBrain.cs              — drives entity state machine via PerceptionComponent
+│   │       ├── DamageInfo.cs           — struct: damage, type, direction, knockback, source
+│   │       ├── EntityController.cs     — physics + animation root for NPCs
+│   │       ├── EntityDefinition.cs     — SO: base stats for all living things
+│   │       ├── EntityEvents.cs         — EntityDiedEvent, EntitySpawnedEvent, ...
+│   │       ├── FactionComponent.cs     — runtime faction owner, handles allegiance checks
+│   │       ├── FactionType.cs          — enum: Hostile / Neutral / Friendly / Boss
+│   │       ├── IDamageable.cs
+│   │       ├── PerceptionComponent.cs  — sight/hearing radius, target detection
+│   │       ├── StatsComponent.cs       — health, stamina, speed, attack
+│   │       └── TestDummy.cs
+│   ├── HUD/
+│   │   └── Scripts/
+│   │       └── UIBuilder.cs            — runtime UI assembly from prefabs
+│   ├── Items/
+│   │   └── Scripts/
+│   │       ├── EquipmentComponent.cs   — weapon, helmet, chest, legs, boots slots
+│   │       ├── EquipmentSlot.cs        — enum: slot types
+│   │       ├── HotbarComponent.cs      — quick-access subset of inventory
+│   │       ├── IInventory.cs           — AddItem / RemoveItem / HasItem / GetItems
+│   │       ├── InventoryComponent.cs   — implements IInventory; attach to Player/Chest/etc.
+│   │       ├── InventoryEvents.cs      — InventoryChangedEvent, ItemEquippedEvent, ...
+│   │       ├── ItemDefinition.cs       — SO: name, icon, weight, stackSize, itemType
+│   │       └── ItemInstance.cs         — runtime: definition + quantity + durability
+│   ├── Player/
+│   │   └── Scripts/
+│   │       ├── PlayerController.cs     — movement, jump, two attack types
+│   │       └── ThirdPersonCamera.cs    — orbital, collision-aware
+│   └── World/
+│       └── Scripts/
+│           ├── Editor/
+│           │   └── WorldPreviewWindow.cs — editor tool: renders biome/height preview
+│           ├── Generation/
+│           │   ├── BiomeMap.cs           — score-based biome sampling (noise × zone weight)
+│           │   ├── HashSeed.cs           — deterministic uint seed from string + uint
+│           │   ├── HeightField.cs        — layered Perlin heightmap sampler
+│           │   └── PoissonDisc.cs        — Poisson-disc point distribution for scatter
+│           └── Settings/
+│               ├── BiomeDefinition.cs    — SO: terrain params, spawn table, palette
+│               ├── BiomeSpawnEntry.cs    — SO: mob/resource prefab + density weight
+│               ├── BiomeType.cs          — enum: Ocean/Meadows/BlackForest/Swamp/...
+│               └── WorldSettings.cs     — SO: seed, worldRadius, biome radii, noise scales
+└── Tests/
+    └── Editor/
+        ├── HashSeedTests.cs
+        ├── PoissonDiscTests.cs
+        └── WorldDeterminismTests.cs
 ```
 
 ---

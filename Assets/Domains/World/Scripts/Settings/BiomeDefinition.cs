@@ -10,11 +10,12 @@ namespace Valhail.World.Settings
         public string DisplayName;
         public Color MinimapColor = Color.green;
 
-        [Header("Terrain (Stage 2+)")]
+        [Header("Terrain")]
         public AnimationCurve HeightCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
         [Min(0f)] public float HeightAmplitudeMultiplier = 1f;
+        public TerrainLayer[] TerrainLayers;
 
-        [Header("Spawn Entries (Stage 2+)")]
+        [Header("Spawn Entries")]
         public BiomeSpawnEntry[] SpawnEntries;
     }
 }

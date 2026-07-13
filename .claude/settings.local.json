@@ -10,7 +10,10 @@
       "mcp__unity-mcp__Unity_RunCommand",
       "mcp__unity-mcp__Unity_GetUserGuidelines",
       "mcp__unity-mcp__Unity_GetConsoleLogs",
-      "mcp__unity-mcp__Unity_CreateScript"
+      "mcp__unity-mcp__Unity_CreateScript",
+      "Bash(Get-ChildItem -Recurse \"D:\\\\Windows\\\\Projects\\\\Test_Vailhail\" -Depth 3)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(Format-Table -AutoSize)",
     ]
   }
 }

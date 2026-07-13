@@ -33,4 +33,5 @@ MonoBehaviour:
   PlainsRadius: 0.6
   RimRadius: 0.95
   SwampThreshold: 0.62
-  Biomes: []
+  Biomes:
+  - {fileID: 11400000, guid: c7a2599aa19efca4481b60a0a1902887, type: 2}

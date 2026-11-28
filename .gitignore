@@ -105,3 +105,12 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# IDE / local tooling
+.idea/
+.vscode/
+.DS_Store
+_Recovery/
+Assets/_Recovery/
+Assets/_Recovery.meta
+.claude/settings.local.json
